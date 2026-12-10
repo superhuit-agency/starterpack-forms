@@ -51,3 +51,6 @@ Security fix: anonymous file write and folder delete through the upload and subm
 - Upload folders are created with mode `0755`, not `0777`, and only after every check.
 - A missing uploaded file is a field error, not a fatal error.
 - The secret is compared with `hash_equals()`.
+- Refusal messages list the extensions the field really accepts: the allowlist, narrowed by `accept`. An extension in `accept` but off the allowlist (`pptx`, `webp`, `zip`…) is refused.
+- File links in the notification email are percent-encoded, so names with `#`, `?` or `%` open the right file.
+- French translations for the new messages.

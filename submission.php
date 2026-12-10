@@ -19,8 +19,8 @@ use function SUPT\StarterpackForms\Helpers\is_upload_id;
 use function SUPT\StarterpackForms\Helpers\is_upload_filename;
 use function SUPT\StarterpackForms\Helpers\is_upload_extension_allowed;
 use function SUPT\StarterpackForms\Helpers\upload_max_megabytes;
+use function SUPT\StarterpackForms\Helpers\upload_allowed_extensions_label;
 
-use const SUPT\StarterpackForms\Helpers\UPLOAD_ALLOWED_EXTENSIONS;
 use const SUPT\StarterpackForms\Helpers\UPLOAD_BYTES_PER_MEGABYTE;
 
 use const SUPT\StarterpackForms\Type\META_KEY_FIELDS_NAME;
@@ -123,7 +123,7 @@ class Submission {
 			error_log('FORM FILE UPLOAD: Extension not allowed');
 			$this->status = 415;
 			// translators: %s is the types of files allowed
-			$this->errors[$key] = [ sprintf(__('The file is invalid. Allowed files are %s.', 'spckforms'), empty($accept) ? implode(', ', UPLOAD_ALLOWED_EXTENSIONS) : $accept) ];
+			$this->errors[$key] = [ sprintf(__('The file is invalid. Allowed files are %s.', 'spckforms'), upload_allowed_extensions_label($accept)) ];
 			$this->response();
 		}
 
@@ -368,7 +368,7 @@ class Submission {
 					$constraints[$constrain_key][] = new Assert\File([
 						'mimeTypes'        => $this->parse_file_accept(isset($attrs['accept']) ? $attrs['accept'] : null),
 						// translators: %s is the types of files allowed
-						'mimeTypesMessage' => sprintf(__('The file is invalid. Allowed files are %s.', 'spckforms'), isset($attrs['accept']) ? $attrs['accept'] : ''),
+						'mimeTypesMessage' => sprintf(__('The file is invalid. Allowed files are %s.', 'spckforms'), upload_allowed_extensions_label($attrs['accept'] ?? '')),
 
 						'maxSize'          => (isset($attrs['maxFilesize']) ? "{$attrs['maxFilesize']}M" : null),
 						// translators: %s is the maximum size of a file
@@ -436,7 +436,7 @@ class Submission {
 					if ( isset($files[$j]) ) {
 						$filename = wp_unslash( $files[$j] );
 						$filepath = trailingslashit($this->uploadDirPath) . "$name/$filename";
-						$fileurl  = trailingslashit($this->uploadDirURL)  . "$name/$filename";
+						$fileurl  = trailingslashit($this->uploadDirURL)  . rawurlencode($name) .'/'. rawurlencode($filename); // `#`, `?` and `%` are valid in a filename
 
 						if ( empty($this->uploadId) || !is_upload_filename($filename) || !is_file($filepath) ) {
 							error_log('FORM SUBMISSION: Uploaded file not found');

@@ -76,6 +76,7 @@ namespace {
 			['block' => 'supt/input-file', 'attributes' => ['name' => 'cv', 'accept' => '.pdf, .txt', 'maxFilesize' => 1]],
 			['block' => 'supt/input-file', 'attributes' => ['name' => 'open']],
 			['block' => 'supt/input-file', 'attributes' => ['name' => 'by_mime', 'accept' => 'application/pdf', 'nbFiles' => 2]],
+			['block' => 'supt/input-file', 'attributes' => ['name' => 'slides', 'accept' => '.pptx, .pdf']],
 		];
 	}
 	function get_theme_mod() { return null; }
@@ -224,6 +225,16 @@ check "report.pdf is accepted on a field with no accept" accepted
 fresh
 upload cv photo.png
 check "an allowed extension outside the field's accept is refused" refused
+check "and the message lists the field's extensions" contains "$OUT" 'Allowed files are .pdf, .txt.'
+
+fresh
+upload slides deck.pptx
+check "an accept naming an extension off the allowlist doesn't allow it" refused
+check "and the message lists only what the allowlist allows" contains "$OUT" 'Allowed files are .pdf.'
+
+fresh
+upload open shell.php
+check "on a field with no accept, the message lists the allowlist" contains "$OUT" 'Allowed files are .pdf, .jpg,'
 
 fresh
 upload by_mime report.pdf
@@ -376,14 +387,20 @@ upload cv 'Facture été.txt' text=part1-
 upload cv 'Facture été.txt' text=part2
 run submit id=7 nom=Ana "uploadId=$U" 'cv[]=Facture été.txt'
 check "sends" accepted
-check "and links the file in the notification" contains "$OUT" "http://example.test/uploads/form-files/$U/cv/Facture été.txt"
+check "and links the file in the notification, percent-encoded" contains "$OUT" "http://example.test/uploads/form-files/$U/cv/Facture%20%C3%A9t%C3%A9.txt"
 check "and keeps the file" exists "$FILES/$U/cv/Facture été.txt"
 
 fresh
 upload cv "Lettre d'intention.txt"
 run submit id=7 nom=Ana "uploadId=$U" "cv[]=Lettre d'intention.txt"
 check "with an apostrophe in its name sends" accepted
-check "and links the file without WordPress's slash" contains "$OUT" "http://example.test/uploads/form-files/$U/cv/Lettre d'intention.txt"
+check "and links the file without WordPress's slash" contains "$OUT" "http://example.test/uploads/form-files/$U/cv/Lettre%20d%27intention.txt"
+
+fresh
+upload cv 'a#b?c%d.txt'
+run submit id=7 nom=Ana "uploadId=$U" 'cv[]=a#b?c%d.txt'
+check "with # ? and % in its name sends" accepted
+check "and links the whole name" contains "$OUT" "http://example.test/uploads/form-files/$U/cv/a%23b%3Fc%25d.txt"
 
 fresh
 upload by_mime report.txt

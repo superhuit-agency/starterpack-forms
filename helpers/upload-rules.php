@@ -80,6 +80,19 @@ function is_upload_extension_allowed($filename, $accept = '') {
 	return false;
 }
 
+/**
+ * The extensions a field really accepts, for error messages: the allowlist, narrowed by its `accept`.
+ *
+ * @return string Like `.pdf, .txt`
+ */
+function upload_allowed_extensions_label($accept = '') {
+	$allowed = array_filter(UPLOAD_ALLOWED_EXTENSIONS, function ($extension) use ($accept) {
+		return is_upload_extension_allowed("file.$extension", $accept);
+	});
+
+	return implode(', ', array_map(function ($extension) { return ".$extension"; }, $allowed));
+}
+
 function upload_max_megabytes($attrs) {
 	return ( !empty($attrs['maxFilesize']) && $attrs['maxFilesize'] > 0 )
 		? $attrs['maxFilesize']

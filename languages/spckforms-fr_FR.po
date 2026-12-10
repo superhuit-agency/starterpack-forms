@@ -1,155 +1,160 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Starterpack Forms 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/starterpack-forms\n"
+"Project-Id-Version: Starterpack Forms 2.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/superhuit-agency/starterpack-forms/"
+"issues\n"
+"POT-Creation-Date: 2026-12-10T16:07:26+00:00\n"
+"PO-Revision-Date: 2023-04-12 14:11+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-04-12T11:58:37+00:00\n"
-"PO-Revision-Date: 2023-04-12 14:11+0200\n"
-"Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.2.2\n"
 "X-Domain: spckforms\n"
 
 #. Plugin Name of the plugin
+#: starterpack-forms.php
 msgid "Starterpack Forms"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: starterpack-forms.php
 msgid "https://github.com/superhuit-agency/starterpack-forms"
 msgstr ""
 
 #. Description of the plugin
+#: starterpack-forms.php
 msgid "Starterpack's Form Custom Post Type."
 msgstr ""
 
 #. Author of the plugin
+#: starterpack-forms.php
 msgid "superhuit <tech@superhuit.ch>"
 msgstr ""
 
 #. Author URI of the plugin
+#: starterpack-forms.php
 msgid "https://profiles.wordpress.org/superhuit/"
 msgstr ""
 
-#: form-type.php:68
+#: form-type.php:70
 msgctxt "Post Type General Name"
 msgid "Forms"
 msgstr "Formulaires"
 
-#: form-type.php:69
+#: form-type.php:71
 msgctxt "Post Type Singular Name"
 msgid "Form"
 msgstr "Formulaire"
 
-#: form-type.php:70
+#: form-type.php:72
 msgid "Forms"
 msgstr "Formulaires"
 
-#: form-type.php:71
-#: form-type.php:96
+#: form-type.php:73 form-type.php:98
 msgid "Form"
 msgstr "Formulaire"
 
-#: form-type.php:72
+#: form-type.php:74
 msgid "Form Archives"
 msgstr "Archive des formulaires"
 
-#: form-type.php:73
+#: form-type.php:75
 msgid "Form Attributes"
 msgstr "Attributs du formulaire"
 
-#: form-type.php:75
+#: form-type.php:77
 msgid "All Forms"
 msgstr "Tous les formulaires"
 
-#: form-type.php:76
+#: form-type.php:78
 msgid "Add New Form"
 msgstr "Ajouter un nouveau formulaire"
 
-#: form-type.php:77
+#: form-type.php:79
 msgid "Add New"
 msgstr "Ajouter un nouveau"
 
-#: form-type.php:78
+#: form-type.php:80
 msgid "New Form"
 msgstr "Nouveau formulaire"
 
-#: form-type.php:79
+#: form-type.php:81
 msgid "Edit Form"
 msgstr "Editer le formulaire"
 
-#: form-type.php:80
+#: form-type.php:82
 msgid "Update Form"
 msgstr "Mettre à jour le formulaire"
 
-#: form-type.php:81
+#: form-type.php:83
 msgid "View Form"
 msgstr "Voir le formulaire"
 
-#: form-type.php:82
+#: form-type.php:84
 msgid "View Forms"
 msgstr "Voir les formulaires"
 
-#: form-type.php:83
+#: form-type.php:85
 msgid "Search Form"
 msgstr "Rechercher un formulaire"
 
-#: form-type.php:84
+#: form-type.php:86
 msgid "Not found"
 msgstr "Pas trouvé"
 
-#: form-type.php:85
+#: form-type.php:87
 msgid "Not found in Trash"
 msgstr "Pas trouvé dans la poubelle"
 
-#: form-type.php:86
+#: form-type.php:88
 msgid "Featured Image"
 msgstr "Image mise en avant"
 
-#: form-type.php:87
+#: form-type.php:89
 msgid "Set featured image"
 msgstr "Définir l’image mise en avant"
 
-#: form-type.php:88
+#: form-type.php:90
 msgid "Remove featured image"
 msgstr "Supprimer l’image mise en avant"
 
-#: form-type.php:89
+#: form-type.php:91
 msgid "Use as featured image"
 msgstr "Utiliser comme image mise en avant"
 
-#: form-type.php:90
+#: form-type.php:92
 msgid "Insert into Form"
 msgstr "Insérer dans le formulaire"
 
-#: form-type.php:91
+#: form-type.php:93
 msgid "Uploaded to this Form"
 msgstr "Chargé dans ce formulaire"
 
-#: form-type.php:92
+#: form-type.php:94
 msgid "Form list"
 msgstr "Liste des formulaires"
 
-#: form-type.php:93
+#: form-type.php:95
 msgid "Form list navigation"
 msgstr "Navigation de la liste des formulaires"
 
-#: form-type.php:94
+#: form-type.php:96
 msgid "Filter Form list"
 msgstr "Filtrer la liste des formulaires"
 
-#: form-type.php:141
+#: form-type.php:227
 msgid "Forms settings"
 msgstr "Réglages des formulaires"
 
-#: form-type.php:214
+#: form-type.php:300
 msgid "Notification email"
 msgstr "Email de notification"
 
-#: form-type.php:215
+#: form-type.php:301
 msgid "Fields"
 msgstr "Champs"
 
@@ -157,8 +162,7 @@ msgstr "Champs"
 msgid "Forms submissions"
 msgstr "Soumissions de formulaires"
 
-#: result-list.php:165
-#: result-list.php:265
+#: result-list.php:165 result-list.php:265
 msgid "Submissions"
 msgstr "Soumissions"
 
@@ -168,43 +172,71 @@ msgid_plural "results"
 msgstr[0] "résultat"
 msgstr[1] "résultats"
 
-#: starterpack-forms.php:41
+#: starterpack-forms.php:42
 msgid "Please install composer dependencies for Starterpack Form CPT to work"
-msgstr "Veuillez installer les dépendances composer pour que Starterpack Form CPT fonctionne"
+msgstr ""
+"Veuillez installer les dépendances composer pour que Starterpack Form CPT "
+"fonctionne"
 
-#: submission.php:217
+#: starterpack-forms.php:62
+msgid ""
+"Starterpack Forms: no forms secret is set, so every form submission is "
+"refused. Set the WORDPRESS_FORMS_SECRET environment variable or the "
+"<code>forms_secret</code> option to the front end's WORDPRESS_FORMS_SECRET."
+msgstr ""
+"Starterpack Forms : aucun secret de formulaire n'est défini, toutes les "
+"soumissions sont donc refusées. Définissez la variable d'environnement "
+"WORDPRESS_FORMS_SECRET ou l'option <code>forms_secret</code> avec la valeur "
+"WORDPRESS_FORMS_SECRET du front-end."
+
+#. translators: %s is the types of files allowed
+#: submission.php:126 submission.php:371
+#, php-format
+msgid "The file is invalid. Allowed files are %s."
+msgstr "Le fichier est invalide. Les fichiers autorisés sont %s."
+
+#. translators: %d is the maximum number of files
+#: submission.php:147
+#, php-format
+msgid "Too many files. Maximum %d."
+msgstr "Trop de fichiers. Maximum %d."
+
+#. translators: %s is the maximum size of a file
+#: submission.php:158 submission.php:375
+#, php-format
+msgid "The file is too large. Maximum file size %sMB."
+msgstr "Le fichier est trop volumineux. Taille de fichier maximale %sMo."
+
+#: submission.php:357
 msgctxt "SUPT Forms"
 msgid "Please enter a valid email address."
 msgstr "Veuillez entrer une adresse email valide."
 
-#: submission.php:225
+#: submission.php:365
 msgctxt "SUPT Forms"
 msgid "Please upload a file."
 msgstr "Veuillez télécharger un fichier."
 
-#. translators: %s is the types of files allowed
-#: submission.php:231
-msgid "The file is invalid. Allowed files are %s."
-msgstr "Le fichier est invalide. Les fichiers autorisés sont %s."
-
-#. translators: %s is the maximum size of a file
-#: submission.php:235
-msgid "The file is too large. Maximum file size %sMB."
-msgstr "Le fichier est trop volumineux. Taille de fichier maximale %sMo."
-
-#: submission.php:259
+#: submission.php:402
 msgctxt "SUPT Forms"
 msgid "Please fill out this field."
 msgstr "Veuillez remplir ce champ."
 
-#. translators: %s is the name of the form
 #: submission.php:443
+msgctxt "SUPT Forms"
+msgid "The file could not be uploaded. Please try again."
+msgstr "Le fichier n'a pas pu être envoyé. Veuillez réessayer."
+
+#. translators: %s is the name of the form
+#: submission.php:599
+#, php-format
 msgctxt "SUPT Forms"
 msgid "Form submission from \"%s\""
 msgstr "Soumission du formulaire « %s »"
 
 #. translators: %s is the name of the form
 #: templates/email-notification.php:17
+#, php-format
 msgctxt "Form type email notification"
 msgid "Form submission from %s"
 msgstr "Soumission du formulaire %s"
@@ -214,8 +246,7 @@ msgctxt "SUPT Form Submissions"
 msgid "Forms Submissions"
 msgstr "Soumissions de formulaires"
 
-#: templates/result-list-page.php:10
-#: templates/result-list-page.php:12
+#: templates/result-list-page.php:10 templates/result-list-page.php:12
 msgctxt "SUPT Form Submissions"
 msgid "Select a Form"
 msgstr "Sélectionner un formulaire"
@@ -245,8 +276,7 @@ msgctxt "SUPT Form Submissions"
 msgid "From"
 msgstr "De"
 
-#: templates/result-list-page.php:44
-#: templates/result-list-page.php:54
+#: templates/result-list-page.php:44 templates/result-list-page.php:54
 msgctxt "SUPT Form Submissions"
 msgid "Until"
 msgstr "Jusqu’à"
@@ -261,14 +291,12 @@ msgctxt "SUPT Form Submissions"
 msgid "Submissions"
 msgstr "Soumissions"
 
-#: templates/result-list-page.php:73
-#: templates/result-list-page.php:90
+#: templates/result-list-page.php:73 templates/result-list-page.php:90
 msgctxt "SUPT Form Submissions"
 msgid "Date"
 msgstr ""
 
-#: templates/result-list-page.php:98
-#: templates/result-list-page.php:99
+#: templates/result-list-page.php:98 templates/result-list-page.php:99
 msgctxt "Delete result item"
 msgid "Delete permanently"
 msgstr "Supprimer définitivement"
