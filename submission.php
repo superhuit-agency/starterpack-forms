@@ -97,6 +97,9 @@ class Submission {
 
 		$this->params = $_POST;
 
+		// response() replaces `__global => true` with this message
+		$this->error_message = get_field( 'form_error_message', 'options') ?: 'Oups an error happened. Please try again later.';
+
 		$key   = $this->params['key'] ?? null;
 		$name  = wp_unslash( $this->params['name'] ?? null ); // WordPress slashes $_POST, so `d'été` arrives as `d\'été`
 		$attrs = $this->get_file_field_attrs( $this->params['formId'] ?? null, $key );

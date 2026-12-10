@@ -245,6 +245,7 @@ for form in 404 8 9 abc; do
 	check "form $form is refused" refused
 	check "form $form creates no folder" absent "$FILES/$U"
 done
+check "and the refusal carries the error message" contains "$OUT" '"__global":"'
 
 fresh
 upload nom notes.txt
