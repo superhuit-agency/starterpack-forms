@@ -4,7 +4,7 @@
  * Plugin Name:       Starterpack Forms
  * Plugin URI:        https://github.com/superhuit-agency/starterpack-forms
  * Description:       Starterpack's Form Custom Post Type.
- * Version:           1.1.1
+ * Version:           2.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            superhuit <tech@superhuit.ch>
@@ -29,7 +29,7 @@
 
 defined('ABSPATH') or die('Cheatin&#8217; uh?');
 
-define('SPCKFORMS_PLUGIN_VERSION', '1.1.1');
+define('SPCKFORMS_PLUGIN_VERSION', '2.0.0');
 define('SPCKFORMS_PATH', __DIR__);
 define('SPCKFORMS_URI', plugin_dir_url(__FILE__));
 
@@ -53,6 +53,16 @@ require_once __DIR__ . '/helpers/_loader.php';
 require_once __DIR__ . '/form-type.php';
 require_once __DIR__ . '/result-list.php';
 require_once __DIR__ . '/submission.php';
+
+// Without a secret every submission and upload is refused: say so to the admins
+add_action('admin_notices', function () {
+	if (false !== \SUPT\StarterpackForms\Helpers\get_forms_secret() || !current_user_can('manage_options')) return;
+?>
+	<div class="notice notice-error">
+		<p><?php _e('Starterpack Forms: no forms secret is set, so every form submission is refused. Set the WORDPRESS_FORMS_SECRET environment variable or the <code>forms_secret</code> option to the front end\'s WORDPRESS_FORMS_SECRET.', 'spckforms'); ?></p>
+	</div>
+<?php
+});
 
 // ====
 // Action & filter hooks

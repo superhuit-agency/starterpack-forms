@@ -11,3 +11,4 @@ require_once __DIR__ . '/rearange-upload-array.php';
 require_once __DIR__ . '/rrmdir.php';
 require_once __DIR__ . '/slugify.php';
 require_once __DIR__ . '/truncate.php';
+require_once __DIR__ . '/upload-rules.php';
